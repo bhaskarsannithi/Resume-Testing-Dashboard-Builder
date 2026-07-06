@@ -1,3 +1,12 @@
+# OUTPUT SCREENS
+
+<img width="1918" height="863" alt="image" src="https://github.com/user-attachments/assets/6cee3711-6224-4adb-a353-d5f77c397ef0" />
+<img width="1918" height="867" alt="image" src="https://github.com/user-attachments/assets/eeb05c02-ce34-4572-91ed-b743fe956f11" />
+<img width="1907" height="858" alt="image" src="https://github.com/user-attachments/assets/ea03cf85-5723-4c40-b43e-d2901f03047e" />
+<img width="1917" height="852" alt="image" src="https://github.com/user-attachments/assets/77cab5af-a723-44b5-8907-36e44d359e2b" />
+
+
+
 # Resume Builder & Manual Testing Dashboard
 
 A responsive resume site paired with a manual-testing dashboard — no backend,
