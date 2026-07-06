@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var saved = localStorage.getItem("qa-theme");
+    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Scan Dashboard</title>
+<meta name="description" content="Dashboard generated from the uploaded resume scan: checks, extracted signals, and a browser-side quality summary." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-nav">
+  <div class="container">
+   
+    <nav class="nav-links" aria-label="Primary">
+     
+      <a href="resume.html">Resume</a>
+      <a href="testing.html" aria-current="page">Dashboard</a>
+      <a href="report.html">Report</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark or light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="container" style="padding:36px 24px 0;">
+  <div data-generated-dashboard></div>
+</section>
+
+<main id="main" hidden aria-hidden="true">
+  <div class="container">
+
+    <div class="dash-header">
+      <div class="dash-header-top">
+        <div>
+          <h1 class="dash-title">Manual testing dashboard</h1>
+          <p class="dash-sub">Suite: resume-site-v1 · Cycle: 6-day manual QA pass</p>
+        </div>
+        <span class="dash-updated">Last updated 2026-06-16</span>
+      </div>
+    </div>
+
+    <!-- ============================= SUMMARY CARDS ============================= -->
+    <section class="stat-grid" aria-label="Testing summary">
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon total"><i class="fa-solid fa-list-check"></i></span><span class="stat-trend">30 logged</span></div>
+        <div class="stat-value" id="stat-total">0</div><div class="stat-label">Total test cases</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon pass"><i class="fa-solid fa-check"></i></span></div>
+        <div class="stat-value" id="stat-pass">0</div><div class="stat-label">Passed</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon fail"><i class="fa-solid fa-xmark"></i></span></div>
+        <div class="stat-value" id="stat-fail">0</div><div class="stat-label">Failed</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon blocked"><i class="fa-solid fa-ban"></i></span></div>
+        <div class="stat-value" id="stat-blocked">0</div><div class="stat-label">Blocked</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon perf"><i class="fa-solid fa-gauge-high"></i></span></div>
+        <div class="stat-value" id="stat-perf">0</div><div class="stat-label">Performance score</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-card-top"><span class="stat-icon a11y"><i class="fa-solid fa-universal-access"></i></span></div>
+        <div class="stat-value" id="stat-a11y">0</div><div class="stat-label">Accessibility score</div>
+      </div>
+    </section>
+
+    <!-- ============================= TABS ============================= -->
+    <div class="tabbar" role="tablist" aria-label="Dashboard sections">
+      <button class="tab-btn" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
+      <button class="tab-btn" role="tab" id="tab-testcases" aria-controls="panel-testcases" aria-selected="false">Test Cases</button>
+      <button class="tab-btn" role="tab" id="tab-bugs" aria-controls="panel-bugs" aria-selected="false">Bug Reports</button>
+    </div>
+
+    <!-- ============================= OVERVIEW PANEL ============================= -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="chart-grid">
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Pass vs. fail vs. blocked</h3><span class="chart-meta">testcases.json</span></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-status-pie" role="img" aria-label="Doughnut chart of test case results: passed, failed, and blocked counts."></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Browser compatibility</h3><span class="chart-meta">browser.json</span></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-browser-bar" role="img" aria-label="Stacked bar chart of passed, blocked, and failed test cases per browser: Chrome, Edge, Firefox, Safari."></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Lighthouse performance metrics</h3><span class="chart-meta">performance.json</span></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-perf-bar" role="img" aria-label="Horizontal bar chart of Lighthouse scores for performance, accessibility, SEO, and best practices."></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-card-head"><h3>Bug severity distribution</h3><span class="chart-meta">bugs.json</span></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-bug-severity" role="img" aria-label="Bar chart of bug counts by severity: critical, high, medium, low."></canvas></div>
+        </div>
+        <div class="card chart-card span-2">
+          <div class="chart-card-head"><h3>Testing progress: planned vs. executed</h3><span class="chart-meta">6-day cycle</span></div>
+          <div class="chart-canvas-wrap short"><canvas id="chart-progress" role="img" aria-label="Line chart comparing planned versus executed test cases across a six day testing cycle."></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= TEST CASES PANEL ============================= -->
+    <section id="panel-testcases" class="tab-panel" role="tabpanel" aria-labelledby="tab-testcases">
+      <div class="table-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <label for="tc-search" class="visually-hidden">Search test cases</label>
+          <input type="search" id="tc-search" placeholder="Search by ID, title, or category…" />
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter by status">
+          <button class="filter-chip" data-status-filter="All" aria-pressed="true">All</button>
+          <button class="filter-chip" data-status-filter="Pass" aria-pressed="false">Pass</button>
+          <button class="filter-chip" data-status-filter="Fail" aria-pressed="false">Fail</button>
+          <button class="filter-chip" data-status-filter="Blocked" aria-pressed="false">Blocked</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="tc-table">
+          <caption class="visually-hidden">Manual test case results</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Title / Category</th>
+              <th scope="col">Expected</th>
+              <th scope="col">Actual</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tc-table-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span class="pagination-info" id="pagination-info"></span>
+        <div class="pagination-controls" id="pagination-controls"></div>
+      </div>
+    </section>
+
+    <!-- ============================= BUGS PANEL ============================= -->
+    <section id="panel-bugs" class="tab-panel" role="tabpanel" aria-labelledby="tab-bugs">
+      <div class="bug-grid" id="bug-grid"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Resume Scanner · Built with HTML, CSS, and vanilla JavaScript.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="report.html">Report</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/dashboard.js"></script>
+</body>
+</html>

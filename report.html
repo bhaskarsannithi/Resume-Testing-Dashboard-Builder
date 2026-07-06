@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var saved = localStorage.getItem("qa-theme");
+    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Scan Report</title>
+<meta name="description" content="Report generated from the uploaded resume scan: headline metrics, conclusion, and recommendations." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/dashboard.css" />
+<style>
+  .report-shell.is-hidden { display: none; }
+  html[data-resume-uploaded="true"] .report-gate { display: none; }
+  html:not([data-resume-uploaded="true"]) .report-shell { display: none; }
+  .report-gate {
+    min-height: calc(100vh - var(--nav-height));
+    display: flex;
+    align-items: center;
+    padding: 56px 0;
+  }
+  .report-gate .card {
+    padding: 32px;
+    max-width: 760px;
+  }
+  .report-gate h1 {
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.08;
+    margin: 10px 0 12px;
+  }
+  .report-gate p {
+    color: var(--text-muted);
+    max-width: 640px;
+  }
+  .report-lock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-nav no-print">
+  <div class="container">
+    <nav class="nav-links" aria-label="Primary">
+     
+      <a href="resume.html">Resume</a>
+      <a href="testing.html">Dashboard</a>
+      <a href="report.html" aria-current="page">Report</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark or light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="container" style="padding:36px 24px 0;">
+  <div data-generated-report></div>
+</section>
+
+<main id="main" class="report-shell">
+  <div class="container" id="report-content">
+    <section class="report-hero">
+      <span class="eyebrow">Final report</span>
+      <h1 class="dash-title">Manual QA test report</h1>
+      <p class="dash-sub">Project: Resume Builder &amp; Manual Testing Dashboard · Cycle: 6-day manual QA pass · Prepared by Ananya Rao</p>
+
+      <div class="report-meta-grid">
+        <div class="card report-meta-card"><div class="figure" id="report-total">0</div><div class="label">Test cases executed</div></div>
+        <div class="card report-meta-card"><div class="figure" id="report-passrate">0</div><div class="label">Pass rate</div></div>
+        <div class="card report-meta-card"><div class="figure" id="report-bugs">0</div><div class="label">Bugs logged</div></div>
+        <div class="card report-meta-card"><div class="figure" id="report-perf">0</div><div class="label">Performance score</div></div>
+      </div>
+    </section>
+
+    <div class="chart-grid" style="margin: 8px 0 8px;">
+      <div class="card chart-card">
+        <div class="chart-card-head"><h3>Result breakdown</h3><span class="chart-meta">testcases.json</span></div>
+        <div class="chart-canvas-wrap short"><canvas id="chart-status-pie" role="img" aria-label="Doughnut chart of pass, fail, and blocked test case counts."></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <div class="chart-card-head"><h3>Browser compatibility</h3><span class="chart-meta">browser.json</span></div>
+        <div class="chart-canvas-wrap short"><canvas id="chart-browser-bar" role="img" aria-label="Stacked bar chart of test results per browser."></canvas></div>
+      </div>
+    </div>
+
+    <div class="report-body">
+      <section class="card report-section">
+        <h2>Testing summary</h2>
+        <p>Over a six-day manual QA cycle, 30 test cases were executed across content accuracy, responsive layout, cross-browser rendering, accessibility, performance, and core site functionality. The suite covered every page in the project: the landing page, resume, testing dashboard, and this report.</p>
+        <p>Of the 30 cases, the large majority passed on first execution. The remaining cases surfaced four issues of note, all of which are logged in the bug tracker with an assigned owner and current status — two are already resolved, one is in progress, and one remains open.</p>
+      </section>
+
+      <section class="card report-section">
+        <h2>Conclusion</h2>
+        <p>The site meets its core quality bar: content renders correctly, the layout holds up from desktop to mobile, and Chrome, Edge, and Firefox show no defects. Safari has one blocked case tied to a backdrop-blur rendering gap, which does not affect functionality but is worth fixing before a wider release. Accessibility and performance both score in the "good" range on Lighthouse, with one contrast token flagged just under the WCAG AA threshold.</p>
+      </section>
+
+      <section class="card report-section">
+        <h2>Recommendations</h2>
+        <div class="recommend-list">
+          <div class="recommend-item"><span class="recommend-index">1</span><p>Ship the muted-text contrast fix (BUG004) before the next release — it is a one-line token change with an outsized accessibility benefit.</p></div>
+          <div class="recommend-item"><span class="recommend-index">2</span><p>Add a Safari-specific fallback for the backdrop blur panel (BUG003) so the charts card degrades gracefully instead of losing the glass effect.</p></div>
+          <div class="recommend-item"><span class="recommend-index">3</span><p>Fix the missing project-card link icon on narrow viewports (BUG005) — it's low effort and directly affects discoverability of project links.</p></div>
+          <div class="recommend-item"><span class="recommend-index">4</span><p>Keep the testing dashboard in sync with future feature work: add new test cases to <code>testcases.json</code> as part of the definition of done, not after the fact.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="no-print" style="padding-bottom:60px; display:flex; gap:12px;">
+      <button class="btn btn-primary" data-download-report-pdf><i class="fa-solid fa-download"></i> Download report as PDF</button>
+      <button class="btn btn-ghost" data-print><i class="fa-solid fa-print"></i> Print</button>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <p>© 2026 Resume Scanner · Built with HTML, CSS, and vanilla JavaScript.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Resume</a>
+      <a href="testing.html">Dashboard</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script>
+  (function () {
+    document.addEventListener("DOMContentLoaded", function () {
+      var printBtn = document.querySelector("[data-print]");
+      if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
+
+      var pdfBtn = document.querySelector("[data-download-report-pdf]");
+      if (pdfBtn) {
+        pdfBtn.addEventListener("click", function () {
+          var el = document.getElementById("report-content");
+          if (!el || !window.html2pdf) { window.print(); return; }
+          var original = pdfBtn.innerHTML;
+          pdfBtn.disabled = true;
+          pdfBtn.textContent = "Preparing PDF…";
+          window.html2pdf()
+            .set({
+              margin: [10, 10],
+              filename: "TestReport.pdf",
+              image: { type: "jpeg", quality: 0.98 },
+              html2canvas: { scale: 2, useCORS: true },
+              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+              pagebreak: { mode: ["css", "legacy"] },
+            })
+            .from(el)
+            .save()
+            .then(function () { pdfBtn.disabled = false; pdfBtn.innerHTML = original; })
+            .catch(function () { pdfBtn.disabled = false; pdfBtn.innerHTML = original; });
+        });
+      }
+    });
+  })();
+</script>
+</body>
+</html>

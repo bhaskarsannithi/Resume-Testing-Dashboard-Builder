@@ -1,0 +1,22 @@
+{
+  "lighthouse": [
+    { "metric": "Performance", "score": 96 },
+    { "metric": "Accessibility", "score": 100 },
+    { "metric": "SEO", "score": 98 },
+    { "metric": "Best Practices", "score": 95 }
+  ],
+  "webVitals": [
+    { "metric": "Load Time", "value": 1.2, "unit": "s", "target": 2 },
+    { "metric": "DOM Size", "value": 842, "unit": "nodes", "target": 1200 },
+    { "metric": "CSS Size", "value": 38, "unit": "KB", "target": 100 },
+    { "metric": "JS Size", "value": 64, "unit": "KB", "target": 150 }
+  ],
+  "progress": [
+    { "day": "Day 1", "planned": 6, "executed": 6 },
+    { "day": "Day 2", "planned": 12, "executed": 11 },
+    { "day": "Day 3", "planned": 18, "executed": 17 },
+    { "day": "Day 4", "planned": 24, "executed": 22 },
+    { "day": "Day 5", "planned": 30, "executed": 27 },
+    { "day": "Day 6", "planned": 30, "executed": 30 }
+  ]
+}

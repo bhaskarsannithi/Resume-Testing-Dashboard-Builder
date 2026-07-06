@@ -1,0 +1,98 @@
+[
+  {
+    "id": "BUG001",
+    "title": "Project link icon missing on mobile",
+    "severity": "Medium",
+    "priority": "Medium",
+    "description": "The external-link icon on the third project card does not render at viewports narrower than 400px, making the link harder to discover.",
+    "linkedTestCase": "TC005",
+    "assignedTo": "A. Rao",
+    "status": "In Progress",
+    "resolution": "Icon sprite path corrected; pending visual QA re-check.",
+    "dateReported": "2026-06-14"
+  },
+  {
+    "id": "BUG002",
+    "title": "Timeline divider overflow on narrow devices",
+    "severity": "Low",
+    "priority": "Low",
+    "description": "On screens at or below 375px, the experience timeline's connector line extends slightly past the section boundary.",
+    "linkedTestCase": "TC010",
+    "assignedTo": "S. Iyer",
+    "status": "Open",
+    "resolution": "",
+    "dateReported": "2026-06-15"
+  },
+  {
+    "id": "BUG003",
+    "title": "Backdrop blur inconsistent in Safari",
+    "severity": "Medium",
+    "priority": "Medium",
+    "description": "The glass panel behind the charts renders as a flat fill instead of a blurred backdrop in Safari 17, due to a vendor-prefix gap.",
+    "linkedTestCase": "TC015",
+    "assignedTo": "A. Rao",
+    "status": "Open",
+    "resolution": "",
+    "dateReported": "2026-06-16"
+  },
+  {
+    "id": "BUG004",
+    "title": "Muted text contrast below WCAG AA in dark theme",
+    "severity": "Medium",
+    "priority": "High",
+    "description": "Secondary text color measures 4.3:1 against the dark background, just under the 4.5:1 AA minimum for normal-size text.",
+    "linkedTestCase": "TC019",
+    "assignedTo": "S. Iyer",
+    "status": "In Progress",
+    "resolution": "Muted text token lightened from #7C8992 to #8FA1AB; awaiting re-audit.",
+    "dateReported": "2026-06-16"
+  },
+  {
+    "id": "BUG005",
+    "title": "Chart legend truncated on small tablets",
+    "severity": "Low",
+    "priority": "Low",
+    "description": "The bug-severity bar chart legend wraps awkwardly at 600-768px, overlapping the chart title.",
+    "linkedTestCase": "TC011",
+    "assignedTo": "A. Rao",
+    "status": "Fixed",
+    "resolution": "Legend repositioned below the chart with responsive wrapping.",
+    "dateReported": "2026-06-10"
+  },
+  {
+    "id": "BUG006",
+    "title": "Print stylesheet leaves nav bar visible",
+    "severity": "Low",
+    "priority": "Low",
+    "description": "An early build of the print stylesheet failed to hide the top navigation bar, wasting vertical space on the printed page.",
+    "linkedTestCase": "TC026",
+    "assignedTo": "S. Iyer",
+    "status": "Fixed",
+    "resolution": "Added @media print rule to hide .site-nav and .no-print elements.",
+    "dateReported": "2026-06-09"
+  },
+  {
+    "id": "BUG007",
+    "title": "Theme flashes light before applying saved dark preference",
+    "severity": "Low",
+    "priority": "Medium",
+    "description": "On first paint, pages briefly flash the light theme before JavaScript applies the stored dark-theme preference.",
+    "linkedTestCase": "TC025",
+    "assignedTo": "A. Rao",
+    "status": "Fixed",
+    "resolution": "Theme preference now applied via an inline blocking script before first paint.",
+    "dateReported": "2026-06-08"
+  },
+  {
+    "id": "BUG008",
+    "title": "Pagination next button stays enabled on last page",
+    "severity": "Low",
+    "priority": "Low",
+    "description": "The next-page control in the test case table remained clickable while already on the final page, producing an empty table state.",
+    "linkedTestCase": "TC030",
+    "assignedTo": "S. Iyer",
+    "status": "Fixed",
+    "resolution": "Boundary check added to disable next/previous at range limits.",
+    "dateReported": "2026-06-07"
+  }
+]

@@ -1,0 +1,6 @@
+[
+  { "browser": "Chrome", "passed": 20, "failed": 0, "blocked": 0, "total": 20 },
+  { "browser": "Edge", "passed": 19, "failed": 0, "blocked": 0, "total": 19 },
+  { "browser": "Firefox", "passed": 18, "failed": 0, "blocked": 0, "total": 18 },
+  { "browser": "Safari", "passed": 16, "failed": 0, "blocked": 1, "total": 17 }
+]

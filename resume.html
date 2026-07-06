@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  (function () {
+    var saved = localStorage.getItem("qa-theme");
+    if (saved === "light") document.documentElement.setAttribute("data-theme", "light");
+  })();
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Resume Upload Scanner</title>
+<meta name="description" content="Upload a resume and run browser-side QA checks against its structure, content, and formatting." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/resume.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-nav no-print">
+  <div class="container">
+    <a class="brand" href="resume.html"><span class="brand-mark">RS</span> Resume Scanner</a>
+    <nav class="nav-links" aria-label="Primary">
+    
+      <a href="resume.html" aria-current="page">Resume</a>
+      <a href="testing.html">Dashboard</a>
+      <a href="report.html">Report</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark or light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button class="nav-toggle" data-nav-toggle aria-label="Open navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="resume-wrap">
+  <div class="container">
+    <section class="card upload-hero no-print" aria-labelledby="upload-h">
+      <span class="eyebrow">Upload first</span>
+      <h1 id="upload-h">Upload a resume to generate the dashboard</h1>
+      <p>The page stays empty until you upload a resume file. After that, browser-side checks and the extracted summary appear below.</p>
+      <div class="upload-actions">
+        <button class="btn btn-primary" data-upload-resume><i class="fa-solid fa-file-arrow-up"></i> Upload Resume</button>
+        <input class="visually-hidden" type="file" data-resume-file accept=".pdf,.txt,.md,.html,.htm,.json" aria-label="Upload a resume to scan" />
+      </div>
+    </section>
+
+    <section class="card resume-dashboard no-print is-hidden" aria-labelledby="dashboard-h" data-resume-dashboard>
+      <div class="resume-scan-head">
+        <div>
+          <span class="eyebrow">Resume dashboard</span>
+          <h2 id="dashboard-h">Scan results</h2>
+          <p>The dashboard appears after upload and updates with structure, content, and file quality checks for the selected resume.</p>
+        </div>
+        <div class="resume-scan-summary" aria-live="polite" data-resume-scan-summary>
+          <span class="resume-scan-score">Waiting for upload</span>
+          <span class="resume-scan-note">PDF, TXT, MD, and HTML exports are supported.</span>
+        </div>
+      </div>
+      <div class="resume-scan-status" data-resume-scan-status aria-live="polite">Upload a resume to see the dashboard.</div>
+      <div class="resume-dashboard-stats" data-resume-stats></div>
+      <div class="resume-scan-grid" data-resume-scan-results></div>
+      <div class="resume-preview-panel" data-resume-preview hidden>
+        <div class="scan-check-top"><h3>Extracted preview</h3><span class="badge badge-progress">Preview</span></div>
+        <p data-resume-preview-text></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer no-print">
+  <div class="container">
+    <p>© 2026 Resume Scanner · Built with HTML, CSS, and vanilla JavaScript.</p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="resume.html">Scanner</a>
+      <a href="report.html">Report</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="assets/js/resume.js"></script>
+</body>
+</html>
